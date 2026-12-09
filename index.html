@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sou do Sul Web Rádio - Ao Vivo</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .card {
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 420px;
+            width: 100%;
+            padding: 32px 24px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 18px;
+        }
+        .dot {
+            width: 8px;
+            height: 8px;
+            background: #ef4444;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+        .logo {
+            width: 140px;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin: 0 auto 18px;
+            background: #0f172a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+        h1 { font-size: 24px; margin-bottom: 6px; color: #f8fafc; }
+        .subtitle { font-size: 14px; color: #94a3b8; margin-bottom: 20px; }
+        .desc { font-size: 13px; color: #cbd5e1; line-height: 1.5; margin-bottom: 24px; }
+        .play-btn {
+            background: #16a34a;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-bottom: 14px;
+        }
+        .play-btn:hover { background: #15803d; }
+        .play-btn.playing { background: #dc2626; }
+        .volume-box { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; color: #94a3b8; font-size: 14px; }
+        input[type="range"] { flex: 1; accent-color: #16a34a; cursor: pointer; }
+        .links { display: flex; gap: 10px; justify-content: center; }
+        .btn-sec {
+            flex: 1;
+            text-decoration: none;
+            background: rgba(255,255,255,0.08);
+            color: #e2e8f0;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .btn-sec:hover { background: rgba(255,255,255,0.15); }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="badge"><span class="dot"></span> AO VIVO • 24 HORAS</div>
+        
+        <img src="logo.png" alt="Logo Sou do Sul Web Rádio" class="logo" onerror="this.outerHTML='<div class=\'logo\'>📻</div>'">
+        
+        <h1>Sou do Sul Web Rádio</h1>
+        <p class="subtitle">Música Gaúcha e Tradicionalista • Bento Gonçalves - RS</p>
+        <p class="desc">A verdadeira essência da música gaúcha direto da Serra Gaúcha para o mundo. Nativismo, vanerão e cultura do Rio Grande do Sul 24h no ar.</p>
+
+        <button id="playBtn" class="play-btn" onclick="togglePlay()">▶ OUVIR AO VIVO</button>
+
+        <div class="volume-box">
+            <span>🔈</span>
+            <input type="range" id="volume" min="0" max="1" step="0.05" value="1" oninput="changeVolume(this.value)">
+            <span>🔊</span>
+        </div>
+
+        <div class="links">
+            <a href="http://soudosul.radio12345.com" target="_blank" class="btn-sec">Player Alternativo</a>
+            <a href="https://wa.me/5554984015822" target="_blank" class="btn-sec">Pedir Música</a>
+        </div>
+    </div>
+
+    <audio id="radioPlayer" preload="none">
+        <source src="https://soudosul.radiostream321.com/stream" type="audio/mpeg">
+        <source src="http://uk15freenew.listen2myradio.com:27075/;" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const audio = document.getElementById('radioPlayer');
+        const btn = document.getElementById('playBtn');
+        let isPlaying = false;
+
+        function togglePlay() {
+            if (isPlaying) {
+                audio.pause();
+                btn.textContent = '▶ OUVIR AO VIVO';
+                btn.classList.remove('playing');
+                isPlaying = false;
+            } else {
+                audio.load();
+                audio.play().then(() => {
+                    btn.textContent = '⏸ PAUSAR RÁDIO';
+                    btn.classList.add('playing');
+                    isPlaying = true;
+                }).catch(() => {
+                    window.open('http://uk15freenew.listen2myradio.com:27075/;', '_blank');
+                });
+            }
+        }
+
+        function changeVolume(val) {
+            audio.volume = val;
+        }
+    </script>
+</body>
+</html>
